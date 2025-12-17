@@ -22,13 +22,3 @@ services:
       timeout: 60s
       retries: 3
       start_period: 40s
-
-#  client:
-#    build: .
-#    container_name: sensor-client
-#    depends_on:
-#      service:
-#        condition: service_healthy
-#    volumes:
-#      - .:/app
-#    command: python client.py

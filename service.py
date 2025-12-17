@@ -11,7 +11,6 @@ from config import Config
 #from flask_cors import CORS
 
 app = Flask(__name__)
-#CORS(app)  # Разрешаем CORS для всех доменов
 
 
 class ModelService:
@@ -172,10 +171,8 @@ def predict_csv():
                 'success': False
             }), 400
 
-        # Чтение CSV
         df = pd.read_csv(file)
 
-        # Проверка обязательных колонок
         required_columns = ['timestamp']
         for col in required_columns:
             if col not in df.columns:
@@ -184,7 +181,6 @@ def predict_csv():
                     'success': False
                 }), 400
 
-        # Преобразование в список для предсказания
         data_list = []
         for _, row in df.iterrows():
             data_list.append({
@@ -192,11 +188,9 @@ def predict_csv():
                 'sensor_value': row.get('sensor_value', 0)
             })
 
-        # Пакетное предсказание
         results = model_service.predict_batch(data_list)
 
         if results.get('success'):
-            # Создаем DataFrame с результатами
             predictions_df = pd.DataFrame([
                 {
                     'timestamp': r['timestamp'],
@@ -230,7 +224,6 @@ def predict_csv():
 
 @app.route('/download/<path:filename>', methods=['GET'])
 def download_file(filename):
-    """Скачивание файла с результатами"""
     try:
         from flask import send_file
 
@@ -253,7 +246,6 @@ def download_file(filename):
 
 @app.route('/model/info', methods=['GET'])
 def model_info():
-    """Информация о загруженной модели"""
     if not model_service.is_loaded:
         return jsonify({
             'model_loaded': False,
@@ -283,7 +275,6 @@ def model_info():
 if __name__ == '__main__':
 
 
-    # Проверяем загрузку модели
     if model_service.is_loaded:
         print("Service ready!")
     else:
