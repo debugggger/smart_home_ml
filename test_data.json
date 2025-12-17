@@ -1,0 +1,44 @@
+{
+  "data": [
+    {
+      "timestamp": "2025-12-01 08:00:00",
+      "sensor_value": 1
+    },
+    {
+      "timestamp": "2025-12-01 08:15:00",
+      "sensor_value": 0
+    },
+    {
+      "timestamp": "2025-12-01 08:30:00",
+      "sensor_value": 1
+    },
+    {
+      "timestamp": "2025-12-01 08:45:00",
+      "sensor_value": 0
+    },
+    {
+      "timestamp": "2025-12-01 09:00:00",
+      "sensor_value": 1
+    },
+    {
+      "timestamp": "2025-12-01 09:15:00",
+      "sensor_value": 0
+    },
+    {
+      "timestamp": "2025-12-01 09:30:00",
+      "sensor_value": 1
+    },
+    {
+      "timestamp": "2025-12-01 09:45:00",
+      "sensor_value": 0
+    },
+    {
+      "timestamp": "2025-12-01 10:00:00",
+      "sensor_value": 1
+    },
+    {
+      "timestamp": "2025-12-01 10:15:00",
+      "sensor_value": 0
+    }
+  ]
+}
